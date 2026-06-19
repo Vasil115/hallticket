@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - University Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <header class="dashboard-header">
+        <div class="dash-nav-container">
+            <div class="brand">
+                <span class="logo">🏛️</span>
+                <div>
+                    <h2>National University</h2>
+                    <p>Admin Control Panel</p>
+                </div>
+            </div>
+            <button onclick="logout('admin')" class="btn btn-danger">Logout</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <section class="card form-section">
+            <h3 id="form-title">Add New Student Record</h3>
+            <hr>
+            <form id="student-data-form">
+                <input type="hidden" id="is-editing" value="false">
+                <input type="hidden" id="old-enrollment" value="">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="student-enrollment">Enrollment Number *</label>
+                        <input type="text" id="student-enrollment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-name">Student Full Name *</label>
+                        <input type="text" id="student-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-dob">Date of Birth *</label>
+                        <input type="password" id="student-dob" required>
+                    </div>
+                </div>
+
+                <div class="form-grid img-upload-grid">
+                    <div class="form-group">
+                        <label for="upload-ticket">Upload Hall Ticket Image (A4 Size Recommended) *</label>
+                        <input type="file" id="upload-ticket" accept="image/*" onchange="previewImage(this, 'ticket-preview')">
+                        <div class="preview-box">
+                            <img id="ticket-preview" src="" alt="Ticket Preview" style="display:none;">
+                            <span id="ticket-placeholder">No Image Selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btn-save" onclick="saveStudent()" class="btn btn-success">Save</button>
+                    <button type="button" id="btn-update" onclick="updateStudent()" class="btn btn-primary" disabled>Update</button>
+                    <button type="button" id="btn-delete" onclick="deleteStudent()" class="btn btn-danger" disabled>Delete</button>
+                    <button type="button" onclick="clearForm()" class="btn btn-secondary">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card table-section">
+            <div class="table-header-tools">
+                <h3>Registered Students Database</h3>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search Enrollment Number..." onkeyup="searchStudent()">
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Enrollment Number</th>
+                            <th>Student Name</th>
+                            <th>DOB</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            if(localStorage.getItem('adminSession') !== 'active') {
+                alert('Unauthorized Access! Please login first.');
+                window.location.href = 'admin-login.html';
+            }
+            renderTable();
+        };
+    </script>
+</body>
+</html>

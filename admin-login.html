@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Hall Ticket Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Admin Login</h2>
+            <div id="admin-error" class="alert alert-danger" style="display: none;"></div>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-user">Username</label>
+                    <input type="text" id="admin-user" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin-pass">Password</label>
+                    <input type="password" id="admin-pass" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Secure Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p><a href="index.html">← Back to Student Portal</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            adminLogin();
+        });
+    </script>
+</body>
+</html>

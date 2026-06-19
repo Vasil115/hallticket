@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Hall Ticket</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-dark-print-preview">
+
+
+    <div id="hall-ticket-print-area" class="a4-page image-only-ticket">
+        <img id="display-ticket-attachment" src="" alt="Loading Hall Ticket Image...">
+    </div>
+        <div class="print-actions-bar">
+        <button onclick="downloadPDF()" class="btn btn-primary">Download PDF</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            if(!localStorage.getItem('studentSession')) {
+                alert('Session context missing! Please sign in again.');
+                window.location.href = 'index.html';
+            } else {
+                hydrateHallTicketData();
+            }
+        };
+    </script>
+</body>
+</html>
